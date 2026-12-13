@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archery Performance Calculator</title>
+
+    <style>
+        body {
+            background-color: #f2eee5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #30382e;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            background-color: #20382b;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            color: #d6bd91;
+        }
+
+        .header {
+            background-color: #354f38;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        .header p {
+            color: #e5d8bd;
+        }
+
+        .calculator {
+            background-color: white;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #354f38;
+            border-bottom: 2px solid #c6b28e;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #aaaaaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            background-color: #354f38;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            margin-top: 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #20382b;
+        }
+
+        .reset {
+            background-color: #777777;
+        }
+
+        .results {
+            background-color: #f2eee5;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .result-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-card p {
+            margin: 5px;
+        }
+
+        .result-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #354f38;
+        }
+
+        .progress-container {
+            background-color: #dddddd;
+            height: 22px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #354f38;
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        .chart-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .donut-chart {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: #dddddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-center {
+            width: 145px;
+            height: 145px;
+            background-color: #f2eee5;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-center strong {
+            font-size: 36px;
+            color: #354f38;
+        }
+
+        .legend {
+            min-width: 230px;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        .heart {
+            background-color: #354f38;
+        }
+
+        .lung {
+            background-color: #83a17c;
+        }
+
+        .other {
+            background-color: #c6b28e;
+        }
+
+        .miss {
+            background-color: #929292;
+        }
+
+        .percentage {
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        .feedback {
+            background-color: white;
+            border-left: 4px solid #354f38;
+            padding: 15px;
+            margin-top: 25px;
+        }
+
+        #error {
+            color: #a12626;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #20382b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .calculator {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .input-grid,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .navigation a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <a href="index.html">Professional Resume</a>
+        <a href="scratch.html">Elk Hunting Page</a>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Archery Performance Calculator</h1>
+        <p>Practice with purpose. Track your progress.</p>
+    </div>
+
+    <div class="calculator">
+
+        <!-- Weekly Practice Tracker -->
+        <h2>Weekly Practice Tracker</h2>
+
+        <p>
+            Consistent practice is an important part of becoming
+            a more confident archer. Set a weekly practice goal
+            and track your progress throughout the week.
+        </p>
+
+        <div class="input-grid">
+
+            <div>
+                <label for="goal">Weekly Practice Goal</label>
+                <input type="number" id="goal" value="3" min="1">
+            </div>
+
+            <div>
+                <label for="sessions">Practice Sessions Completed</label>
+                <input type="number" id="sessions" value="0" min="0">
+            </div>
+
+        </div>
+
+        <!-- Shot Placement Inputs -->
+        <h2>Shot Placement Analysis</h2>
+
+        <p>
+            Track your results from 3D archery target practice.
+            Enter the number of arrows that landed in each
+            marked target zone, along with any missed targets.
+            Count each arrow only once.
+        </p>
+
+        <div class="input-grid">
+
+            <div>
+                <label for="heart">Heart Zone Hits</label>
+                <input type="number" id="heart" value="0" min="0">
+            </div>
+
+            <div>
+                <label for="lung">Lung Zone Hits</label>
+                <input type="number" id="lung" value="0" min="0">
+            </div>
+
+            <div>
+                <label for="other">Other Target Hits</label>
+                <input type="number" id="other" value="0" min="0">
+            </div>
+
+            <div>
+                <label for="miss">Missed Targets</label>
+                <input type="number" id="miss" value="0" min="0">
+            </div>
+
+        </div>
+
+        <button onclick="calculateResults()">
+            Calculate Results
+        </button>
+
+        <button class="reset" onclick="resetCalculator()">
+            Reset
+        </button>
+
+        <p id="error"></p>
+
+        <!-- Results -->
+        <div class="results">
+
+            <h2>Practice Performance</h2>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <p>Total Arrows Shot</p>
+                    <p class="result-number" id="totalArrows">--</p>
+                </div>
+
+                <div class="result-card">
+                    <p>Total Target Hits</p>
+                    <p class="result-number" id="totalHits">--</p>
+                </div>
+
+                <div class="result-card">
+                    <p>Overall Target Accuracy</p>
+                    <p class="result-number" id="accuracy">--</p>
+                </div>
+
+                <div class="result-card">
+                    <p>Combined Marked-Zone Score</p>
+                    <p class="result-number" id="zoneScore">--</p>
+                </div>
+
+            </div>
+
+            <!-- Weekly Progress -->
+            <h2>Weekly Practice Progress</h2>
+
+            <p class="result-number" id="progress">--</p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p id="practiceFeedback">
+                Enter your practice information to get started.
+            </p>
+
+            <!-- Shot Placement Chart -->
+            <h2>Shot Placement Breakdown</h2>
+
+            <div class="chart-section">
+
+                <div class="donut-chart" id="donutChart">
+
+                    <div class="donut-center">
+                        <strong id="chartTotal">0</strong>
+                        <span>Total Arrows</span>
+                    </div>
+
+                </div>
+
+                <div class="legend">
+
+                    <div class="legend-row">
+                        <div class="legend-color heart"></div>
+                        <span>Heart Zone</span>
+                        <span class="percentage" id="heartPercent">--</span>
+                    </div>
+
+                    <div class="legend-row">
+                        <div class="legend-color lung"></div>
+                        <span>Lung Zone</span>
+                        <span class="percentage" id="lungPercent">--</span>
+                    </div>
+
+                    <div class="legend-row">
+                        <div class="legend-color other"></div>
+                        <span>Other Hits</span>
+                        <span class="percentage" id="otherPercent">--</span>
+                    </div>
+
+                    <div class="legend-row">
+                        <div class="legend-color miss"></div>
+                        <span>Missed Targets</span>
+                        <span class="percentage" id="missPercent">--</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Practice Summary -->
+            <div class="feedback">
+
+                <strong>Practice Summary</strong>
+
+                <p id="shotFeedback">
+                    Calculate your results to view your
+                    practice session summary.
+                </p>
+
+            </div>
+
+            <p style="font-size: 13px; color: #666666;">
+                This calculator measures performance on practice
+                targets and does not predict outcomes on live animals.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Archery Performance Calculator | Coleman McSwain</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function calculateResults() {
+
+            let inputIds = [
+                "goal", "sessions", "heart",
+                "lung", "other", "miss"
+            ];
+
+            let values = inputIds.map(function(id) {
+                return Number(document.getElementById(id).value);
+            });
+
+            let error = document.getElementById("error");
+
+            error.innerText = "";
+
+            for (let i = 0; i < values.length; i++) {
+
+                if (
+                    document.getElementById(inputIds[i]).value === "" ||
+                    !Number.isInteger(values[i]) ||
+                    values[i] < 0
+                ) {
+                    error.innerText =
+                        "Please enter valid, non-negative whole numbers.";
+                    return;
+                }
+
+            }
+
+            let goal = values[0];
+            let sessions = values[1];
+            let heart = values[2];
+            let lung = values[3];
+            let other = values[4];
+            let miss = values[5];
+
+            if (goal === 0) {
+                error.innerText =
+                    "Your weekly practice goal must be at least one.";
+                return;
+            }
+
+            let totalHits = heart + lung + other;
+            let totalArrows = totalHits + miss;
+
+            let progress = (sessions / goal) * 100;
+            let remaining = goal - sessions;
+
+            document.getElementById("totalArrows").innerText =
+                totalArrows;
+
+            document.getElementById("totalHits").innerText =
+                totalHits;
+
+            document.getElementById("progress").innerText =
+                progress.toFixed(0) + "%";
+
+            document.getElementById("progressBar").style.width =
+                Math.min(progress, 100) + "%";
+
+            if (sessions >= goal) {
+
+                document.getElementById("practiceFeedback").innerText =
+                    "Great work! You have reached your weekly practice goal.";
+
+            } else {
+
+                document.getElementById("practiceFeedback").innerText =
+                    "Keep going! You have " + remaining +
+                    " more practice session(s) to reach your goal.";
+
+            }
+
+            if (totalArrows === 0) {
+
+                document.getElementById("accuracy").innerText = "--";
+                document.getElementById("zoneScore").innerText = "--";
+                document.getElementById("chartTotal").innerText = "0";
+
+                document.getElementById("heartPercent").innerText = "--";
+                document.getElementById("lungPercent").innerText = "--";
+                document.getElementById("otherPercent").innerText = "--";
+                document.getElementById("missPercent").innerText = "--";
+
+                document.getElementById("donutChart").style.background =
+                    "#dddddd";
+
+                document.getElementById("shotFeedback").innerText =
+                    "No practice arrows have been recorded yet.";
+
+                return;
+            }
+
+            let accuracy = (totalHits / totalArrows) * 100;
+
+            let heartPercent = (heart / totalArrows) * 100;
+            let lungPercent = (lung / totalArrows) * 100;
+            let otherPercent = (other / totalArrows) * 100;
+            let missPercent = (miss / totalArrows) * 100;
+
+            let zoneScore = heartPercent + lungPercent;
+
+            document.getElementById("accuracy").innerText =
+                accuracy.toFixed(1) + "%";
+
+            document.getElementById("zoneScore").innerText =
+                zoneScore.toFixed(1) + "%";
+
+            document.getElementById("heartPercent").innerText =
+                heartPercent.toFixed(1) + "%";
+
+            document.getElementById("lungPercent").innerText =
+                lungPercent.toFixed(1) + "%";
+
+            document.getElementById("otherPercent").innerText =
+                otherPercent.toFixed(1) + "%";
+
+            document.getElementById("missPercent").innerText =
+                missPercent.toFixed(1) + "%";
+
+            document.getElementById("chartTotal").innerText =
+                totalArrows;
+
+            // Update the doughnut chart
+
+            let heartEnd = heartPercent;
+            let lungEnd = heartPercent + lungPercent;
+            let otherEnd = lungEnd + otherPercent;
+
+            document.getElementById("donutChart").style.background =
+                "conic-gradient(" +
+                "#354f38 0% " + heartEnd + "%, " +
+                "#83a17c " + heartEnd + "% " + lungEnd + "%, " +
+                "#c6b28e " + lungEnd + "% " + otherEnd + "%, " +
+                "#929292 " + otherEnd + "% 100%)";
+
+            document.getElementById("shotFeedback").innerText =
+                "You recorded " + totalArrows +
+                " practice arrows, with " + totalHits +
+                " target hits and " + miss +
+                " misses. Keep a record of your practice results " +
+                "to track your consistency over time.";
+
+        }
+
+        function resetCalculator() {
+
+            document.getElementById("goal").value = 3;
+            document.getElementById("sessions").value = 0;
+            document.getElementById("heart").value = 0;
+            document.getElementById("lung").value = 0;
+            document.getElementById("other").value = 0;
+            document.getElementById("miss").value = 0;
+
+            let resultIds = [
+                "totalArrows",
+                "totalHits",
+                "accuracy",
+                "zoneScore",
+                "progress",
+                "heartPercent",
+                "lungPercent",
+                "otherPercent",
+                "missPercent"
+            ];
+
+            resultIds.forEach(function(id) {
+                document.getElementById(id).innerText = "--";
+            });
+
+            document.getElementById("chartTotal").innerText = "0";
+
+            document.getElementById("progressBar").style.width =
+                "0%";
+
+            document.getElementById("donutChart").style.background =
+                "#dddddd";
+
+            document.getElementById("practiceFeedback").innerText =
+                "Enter your practice information to get started.";
+
+            document.getElementById("shotFeedback").innerText =
+                "Calculate your results to view your practice session summary.";
+
+            document.getElementById("error").innerText = "";
+
+        }
+
+    </script>
+
+</body>
+</html>

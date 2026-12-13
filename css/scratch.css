@@ -1,0 +1,105 @@
+
+/* General page styling */
+body {
+    background-color: #f2eee5;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #30382e;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Navigation bar */
+.navigation {
+    background-color: #20382b;
+    padding: 18px;
+    text-align: center;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    color: #d6bd91;
+}
+
+/* Main header */
+.header {
+    background-color: #354f38;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.header h1 {
+    font-size: 42px;
+    margin: 0;
+}
+
+.header p {
+    font-size: 18px;
+    color: #e5d8bd;
+}
+
+/* Main content sections */
+.content {
+    background-color: white;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Section headings */
+h2 {
+    color: #354f38;
+    border-bottom: 2px solid #c6b28e;
+    padding-bottom: 10px;
+}
+
+/* Hunting pictures */
+.content img {
+    display: block;
+    width: 650px;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto 10px;
+    border-radius: 8px;
+}
+
+/* Image captions */
+.caption {
+    text-align: center;
+    font-style: italic;
+    color: #666666;
+}
+
+/* Lists */
+li {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+.footer {
+    background-color: #20382b;
+    text-align: center;
+    padding: 25px;
+    color: white;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Embedded videos */
+iframe {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+    border: none;
+}
